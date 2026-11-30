@@ -1,4 +1,4 @@
-name: DDTV5_Test
+name: DDTV_Test
 
 on:
   push:
@@ -37,6 +37,7 @@ jobs:
             runtime: linux-musl-arm64
 
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
 
     steps:
       - name: Checkout
@@ -61,7 +62,7 @@ jobs:
           cache-dependency-path: '**/*.csproj'
 
       - name: Check .NET SDK version
-        run: dotnet --version    
+        run: dotnet --version   
 
       - name: Download and extract latest release (Linux or macOS)
         if: runner.os != 'Windows'
@@ -130,6 +131,8 @@ jobs:
           $combined_date_time = "$current_date $current_time"
           Write-Output $combined_date_time
           (Get-Content Core/Config.cs) -replace 'string DevelopmentVersion = "false"', 'string DevelopmentVersion = "true"' | Set-Content Core/Config.cs
+
+        shell: pwsh
 
       - name: Replace VerString (Linux or macOS)
         if: runner.os != 'Windows'
@@ -302,6 +305,7 @@ jobs:
 
 
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
 
     steps:
       - name: Checkout
@@ -364,7 +368,9 @@ jobs:
           (Get-Content Core/Core.csproj) | Foreach-Object { $_ -replace "5.0.0.0", $FINAL_VERSION } | Set-Content Core/Core.csproj
           (Get-Content Server/Server.csproj) | Foreach-Object { $_ -replace "5.0.0.0", $FINAL_VERSION } | Set-Content Server/Server.csproj
           (Get-Content Desktop/Desktop.csproj) | Foreach-Object { $_ -replace "5.0.0.0", $FINAL_VERSION } | Set-Content Desktop/Desktop.csproj
-      
+          
+        shell: pwsh
+
       - name: Modify default update mode (Windows)
         if: runner.os == 'Windows'
         run: |  
@@ -491,6 +497,7 @@ jobs:
 
 
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
 
     steps:
       - name: Checkout
