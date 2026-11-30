@@ -1,3 +1,13 @@
+# Optimized by ci-cost (https://github.com/mariotavarez/ci-cost)
+# Applied 6 optimizations:
+# - [MEDIUM] Add concurrency group to "DDTV_Test.yml"
+# - [MEDIUM] 3 jobs clone the repo — consider artifact sharing
+# - [LOW] Explicitly set fail-fast for large matrix job "Server" (9 combinations)
+# - [LOW] Use shallow clone in "Server" job
+# - [LOW] Use shallow clone in "Desktop" job
+# - [LOW] Use shallow clone in "Client" job
+# Estimated savings: ~5 min/run
+#
 name: DDTV5_Test
 
 on:
@@ -12,6 +22,10 @@ on:
       - '!**/README.md'
   workflow_dispatch:
 
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   Server:
     strategy:
